@@ -8,15 +8,38 @@ Implemented scope:
 - UI: register and checkout flow with order verification
 - API: CreateBooking (POST /booking)
 
-## Targets
-
-- UI: https://demowebshop.tricentis.com/
-- API: https://restful-booker.herokuapp.com
 
 ## Prerequisites
 
 - Node.js LTS (18+ recommended)
 - npm
+
+## Project Structure
+
+```text
+.
+├─ package.json
+├─ playwright.config.ts
+├─ tsconfig.json
+├─ README.md
+├─ WHERE_I_USED_AI.md
+├─ src
+│  ├─ data
+│  │  ├─ ui-checkout-data.ts
+│  │  └─ api-request
+│  │     └─ create-booking.payload.ts
+│  ├─ pages
+│  │  ├─ checkout.page.ts
+│  │  ├─ home.page.ts
+│  │  └─ register.page.ts
+│  └─ utils
+│     └─ user.ts
+└─ tests
+  ├─ api
+  │  └─ create-booking.spec.ts
+  └─ ui
+    └─ register-checkout.spec.ts
+```
 
 ## Install And Setup
 
@@ -39,7 +62,29 @@ npm install
 npm run pw:install
 ```
 
-After these 3 commands, the project is ready to run.
+4. Create your local environment file.
+
+```bash
+copy .env.example .env
+```
+
+`.env.example` contains the required keys:
+
+```bash
+UI_BASE_URL=exampleui.com
+API_BASE_URL=exampleapi.com
+```
+
+After these steps, the project is ready to run.
+
+## .gitignore (What Is Excluded)
+
+Includes:
+- `node_modules/`
+- `playwright-report/`, `test-results/`, `blob-report/`
+- `.env`, `.env.*` (except `.env.example`)
+- `npm-debug.log*`, `yarn-debug.log*`, `yarn-error.log*`, `pnpm-debug.log*`
+- `.vscode/`, `.idea/`, `.DS_Store`, `Thumbs.db`
 
 ## Run Tests
 
@@ -129,31 +174,18 @@ Open trace for a failed test:
 npx playwright show-trace test-results/<trace-file>.zip
 ```
 
-## Project Structure
+## Reviewer Clone-To-Run Flow
 
-```text
-.
-├─ package.json
-├─ playwright.config.ts
-├─ tsconfig.json
-├─ README.md
-├─ WHERE_I_USED_AI.md
-├─ src
-│  ├─ data
-│  │  ├─ ui-checkout-data.ts
-│  │  └─ api-request
-│  │     └─ create-booking.payload.ts
-│  ├─ pages
-│  │  ├─ checkout.page.ts
-│  │  ├─ home.page.ts
-│  │  └─ register.page.ts
-│  └─ utils
-│     └─ user.ts
-└─ tests
-   ├─ api
-   │  └─ create-booking.spec.ts
-   └─ ui
-      └─ register-checkout.spec.ts
+From a fresh clone, run exactly:
+
+```bash
+git clone <your-repo-url>
+cd <repo-folder>
+npm install
+npm run pw:install
+copy .env.example .env
+npm run test:ui:checkout
+npm run test:api:create-booking
 ```
 
 ## How To Extend The Suite
@@ -166,13 +198,60 @@ npx playwright show-trace test-results/<trace-file>.zip
 6. Add a focused npm script in package.json for any new critical scenario.
 7. Keep assertions business-focused (key fields, status, critical outcomes).
 
-## Reviewer Quick Start
+## First-Time Git Push And PR (GitHub)
 
-From a fresh clone, these commands are sufficient:
+Repository target:
+- https://github.com/Sukanya228/playwright-typescript-framework.git
+
+1. Verify or set Git identity for this repository.
 
 ```bash
-npm install
-npm run pw:install
-npm run test:ui:checkout
-npm run test:api:create-booking
+git config --get user.name
+git config --get user.email
+
+git config user.name "<your-name>"
+git config user.email "<your-email>"
 ```
+
+2. Confirm current branch and create candidate branch (required format).
+
+```bash
+git branch --show-current
+git switch -c candidate/<your-name>
+```
+
+3. Configure remote and verify.
+
+```bash
+git remote add origin https://github.com/Sukanya228/playwright-typescript-framework.git
+# If origin already exists:
+# git remote set-url origin https://github.com/Sukanya228/playwright-typescript-framework.git
+
+git remote -v
+```
+
+4. Stage, commit, and push.
+
+```bash
+git add .
+git commit -m "chore: initial playwright typescript framework setup"
+git push -u origin candidate/<your-name>
+```
+
+5. Create pull request.
+
+Open:
+- https://github.com/Sukanya228/playwright-typescript-framework/pull/new/candidate/<your-name>
+
+## Credential Safety Checklist Before Push
+
+Run a quick source scan (excluding generated output):
+
+```bash
+rg -n --hidden -S "(api[_-]?key|apikey|secret|token|password|passwd|authorization|bearer|client[_-]?secret|private[_-]?key)" -g "!playwright-report/**" -g "!test-results/**" -g "!node_modules/**"
+```
+
+Notes:
+- Replace any real secrets with environment variables before pushing.
+- Generated report files can contain false positives; prioritize matches under src/ and tests/.
+

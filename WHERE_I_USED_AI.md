@@ -16,9 +16,10 @@ This file documents where AI assistance was used during this exercise.
 - Used AI to draft CreateBooking POST test assertions.
 - Accepted status/id/payload checks and then moved request payload into a dedicated data file for reuse.
 
-4. Documentation
-- Used AI to draft README and this AI-usage log.
-- Accepted the initial draft and manually updated commands/structure to match the final implementation.
+4. Documentation and onboarding
+- Used AI to draft and refine README instructions for install, run, debug, and extension workflow.
+- Used AI to add first-time Git push and PR steps, including branch naming convention guidance.
+- Used AI to document `.env.example` usage and `.gitignore` contents for new contributors.
 
 ## What Was Reviewed or Adjusted Manually
 
@@ -31,15 +32,21 @@ This file documents where AI assistance was used during this exercise.
 - Ensured unique user creation to avoid duplicate email failures in registration.
 - Verified API payload extraction into src/data/api-request/create-booking.payload.ts.
 - Re-ran targeted tests after refactors.
+- Reordered README sections into a cleaner sequence (introduction, prerequisites, structure, setup, run, debug, extend).
+- Reviewed secret-scan guidance and kept guidance focused on source folders over generated report noise.
 
 ## What Was Rejected
 
 - Rejected broad scope expansion beyond the requested exercise focus.
 - Rejected adding extra validation/schema libraries to keep solution lightweight and readable.
 - Rejected tag/annotation-based execution as the primary approach, since dedicated scripts are simpler for reviewers.
+- Rejected committing local-only files and generated artifacts (`.env`, reports, test output).
+- Rejected overcomplicated Git flow for first contribution; kept it to candidate branch, push, and PR.
 
 ## Why These Choices
 
 - Accepted AI output when it accelerated boilerplate and first-draft test flows.
 - Rejected or modified AI output where real execution logs showed flaky behavior or selector mismatches.
 - Prioritized deterministic execution, reviewer readability, and direct mapping to assignment requirements.
+- Prioritized a README that lets a reviewer clone, install, and run tests without extra clarification.
+- Prioritized safe collaboration practices: ignore local secrets, keep example env file committed, and verify before push.
