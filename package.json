@@ -1,0 +1,26 @@
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript framework for Demo Web Shop UI and Restful-Booker API testing",
+  "scripts": {
+    "test": "npm run test:all",
+    "test:all": "playwright test",
+    "test:ui": "playwright test --project=ui-chromium",
+    "test:ui:checkout": "playwright test tests/ui/register-checkout.spec.ts --project=ui-chromium",
+    "test:ui:headed": "playwright test --project=ui-chromium --headed",
+    "test:api": "playwright test --project=api",
+    "test:api:create-booking": "playwright test tests/api/create-booking.spec.ts --project=api",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "pw:install": "playwright install chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
