@@ -30,6 +30,6 @@ export class RegisterPage {
     await this.emailInput.fill(user.email);
     await this.passwordInput.fill(user.password);
     await this.confirmPasswordInput.fill(user.password);
-    await this.registerButton.click();
+    await this.registerButton.click({ noWaitAfter: true });
   }
 }

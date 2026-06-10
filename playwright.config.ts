@@ -1,7 +1,50 @@
 import { defineConfig, devices } from '@playwright/test';
+import { existsSync, readFileSync } from 'fs';
+import path from 'path';
 
-const uiBaseUrl = process.env.UI_BASE_URL ?? 'https://demowebshop.tricentis.com';
-const apiBaseUrl = process.env.API_BASE_URL ?? 'https://restful-booker.herokuapp.com';
+function loadEnvFile(envPath: string): void {
+  if (!existsSync(envPath)) {
+    return;
+  }
+
+  const envContent = readFileSync(envPath, 'utf-8');
+  for (const rawLine of envContent.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) {
+      continue;
+    }
+
+    const separatorIndex = line.indexOf('=');
+    if (separatorIndex === -1) {
+      continue;
+    }
+
+    const key = line.slice(0, separatorIndex).trim();
+    const value = line.slice(separatorIndex + 1).trim();
+    if (key && process.env[key] === undefined) {
+      process.env[key] = value;
+    }
+  }
+}
+
+function getRequiredEnv(name: 'UI_BASE_URL' | 'API_BASE_URL'): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `Missing required environment variable ${name}. Add it in .env or .env.example.`
+    );
+  }
+  return value;
+}
+
+const envPaths = [path.resolve(process.cwd(), '.env'), path.resolve(process.cwd(), '.env.example')];
+
+for (const envPath of envPaths) {
+  loadEnvFile(envPath);
+}
+
+const uiBaseUrl = getRequiredEnv('UI_BASE_URL');
+const apiBaseUrl = getRequiredEnv('API_BASE_URL');
 
 export default defineConfig({
   testDir: './tests',
@@ -24,7 +67,7 @@ export default defineConfig({
   projects: [
     {
       name: 'ui-chromium',
-      testMatch: /.*ui\/.*\.spec\.ts/,
+      testMatch: 'tests/ui/**/*.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
         baseURL: uiBaseUrl,
@@ -32,7 +75,7 @@ export default defineConfig({
     },
     {
       name: 'api',
-      testMatch: /.*api\/.*\.spec\.ts/,
+      testMatch: 'tests/api/**/*.spec.ts',
       use: {
         baseURL: apiBaseUrl,
       },

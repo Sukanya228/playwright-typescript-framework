@@ -36,9 +36,11 @@ Implemented scope:
 │     └─ user.ts
 └─ tests
   ├─ api
-  │  └─ create-booking.spec.ts
+  │  ├─ create-booking.spec.ts
+  │  └─ create-booking-api-Readme.md
   └─ ui
-    └─ register-checkout.spec.ts
+    ├─ register-checkout.spec.ts
+    └─ register-checkout-ui-readme.md
 ```
 
 ## Install And Setup
@@ -62,11 +64,10 @@ npm install
 npm run pw:install
 ```
 
-4. Create your local environment file.
+4. Environment configuration.
 
-```bash
-copy .env.example .env
-```
+By default, the framework reads `.env.example` directly.
+If you want local overrides, create `.env` (it takes precedence over `.env.example`).
 
 `.env.example` contains the required keys:
 
@@ -147,6 +148,15 @@ API CreateBooking:
 - File: tests/api/create-booking.spec.ts
 - Payload file: src/data/api-request/create-booking.payload.ts
 - Validates HTTP 200, booking id, and response booking payload values
+
+## Test-Specific Readmes
+
+- API test documentation:
+  - tests/api/create-booking-api-Readme.md
+  - Includes: files used, test data used, execution flow, and BDD feature format reference
+- UI test documentation:
+  - tests/ui/register-checkout-ui-readme.md
+  - Includes: files used, page objects used, test data used, execution flow, and BDD feature format reference
 
 ## Debug A Failing Test
 

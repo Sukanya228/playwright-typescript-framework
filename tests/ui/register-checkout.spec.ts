@@ -1,5 +1,5 @@
 import { expect, Locator, test } from '@playwright/test';
-import { billingAddress, expectedProductName, paymentCard } from '../../src/data/ui-checkout-data';
+import { billingAddress, expectedProductName, paymentCard } from '../../src/data/ui-testdata/ui-checkout-data';
 import { createUniqueUser } from '../../src/utils/user';
 import { CheckoutPage } from '../../src/pages/checkout.page';
 import { HomePage } from '../../src/pages/home.page';
@@ -94,3 +94,4 @@ test('Register and place order then verify order details', async ({ page }) => {
 
   await expect(orderedProductRow.getByRole('cell').nth(2)).toContainText('1');
 });
+
